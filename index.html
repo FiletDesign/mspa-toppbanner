@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toppbanner — Mspa</title>
+  <meta name="robots" content="noindex">
+  <style>
+    @font-face {
+      font-family: Gotham;
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("https://mspa.no/wp-content/uploads/2025/03/GothamMedium.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: Gotham;
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("https://mspa.no/wp-content/uploads/2025/03/GothamBold.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: Gotham;
+      font-style: normal;
+      font-weight: 900;
+      font-display: swap;
+      src: url("https://mspa.no/wp-content/uploads/2025/03/GothamBlack.ttf") format("truetype");
+    }
+
+    :root {
+      --navy: #192a3d;
+      --ink: #141414;
+      --s0: #6eb5a7;
+      --s1: #43706f;
+      --s2: #255157;
+      --s3: #74b4b4;
+      --green: #40a934;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: Gotham, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 500;
+    }
+
+    a { color: inherit; }
+
+    .banner {
+      display: block;
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: min(1240px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 48px;
+      padding: 8px 0;
+    }
+
+    .mark {
+      flex: none;
+      padding: 4px 8px 3px;
+      background: var(--s0);
+      color: #14221f;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+
+    .copy {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 14px;
+      min-width: 0;
+    }
+
+    .lead {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      font-size: 13px;
+      line-height: 1.3;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .facts span:not(:last-child)::after {
+      content: "·";
+      margin: 0 8px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .go {
+      flex: none;
+      margin-left: auto;
+      padding: 8px 14px 7px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      border-radius: 999px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .banner:hover .go {
+      transform: translateY(-2px);
+      background: #f4f1ef;
+    }
+
+    .rail {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 4px;
+    }
+
+    .rail i { display: block; height: 4px; }
+    .rail i:nth-child(1) { background: var(--s0); }
+    .rail i:nth-child(2) { background: var(--s1); }
+    .rail i:nth-child(3) { background: var(--s2); }
+    .rail i:nth-child(4) { background: var(--s3); }
+
+    .site-head {
+      background: #fff;
+      border-bottom: 1px solid #eceae8;
+    }
+
+    .head-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: min(1240px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 74px;
+    }
+
+    .logo { display: block; height: 42px; width: auto; }
+
+    .search {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 14px;
+      border: 1px solid #e4e0dc;
+      border-radius: 4px;
+      color: #8a837c;
+      font-size: 14px;
+    }
+
+    .kundesenter {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 16px;
+      background: #111;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: min(1240px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 42px;
+      overflow: hidden;
+      color: #3a3a3a;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav .sale {
+      margin-left: auto;
+      padding: 6px 12px;
+      background: var(--green);
+      color: #fff;
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 13px;
+    }
+
+    .hero {
+      display: block;
+      width: 100%;
+      height: min(52vw, 560px);
+      object-fit: cover;
+      object-position: center 42%;
+    }
+
+    @media (max-width: 860px) {
+      .inner {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "mark go"
+          "lead lead"
+          "facts facts";
+        align-items: center;
+        column-gap: 12px;
+        row-gap: 6px;
+        padding: 12px 0 14px;
+      }
+
+      .mark { grid-area: mark; justify-self: start; }
+      .copy { display: contents; }
+      .lead { grid-area: lead; font-size: 16px; }
+      .facts { grid-area: facts; font-size: 13px; line-height: 1.35; }
+      .go { grid-area: go; margin-left: 0; }
+      .search, .kundesenter, .nav { display: none; }
+      .head-row { min-height: 64px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .go { transition: none; }
+      .banner:hover .go { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="banner" href="https://mspa.no/produkter/nyheter-mspa/">
+    <span class="inner">
+      <span class="mark">Forhåndssalg</span>
+      <span class="copy">
+        <span class="lead">Ny variant av 2026-modellen</span>
+        <span class="facts">
+          <span>Forhåndsbestill nå</span>
+          <span>Betal 0 kr</span>
+          <span>Velg Klarna, betal 30 dager etter levering</span>
+          <span>Levering feb–mars</span>
+        </span>
+      </span>
+      <span class="go">Forhåndsbestill</span>
+    </span>
+    <span class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </a>
+
+  <header class="site-head">
+    <div class="head-row">
+      <img class="logo" src="logo.png" alt="Mspa">
+      <div class="search">Hva leter du etter?</div>
+      <div class="kundesenter">KUNDESENTER</div>
+    </div>
+    <nav class="nav" aria-label="Meny">
+      <span>Alle produkter</span>
+      <span>Mspa</span>
+      <span>Bag’in</span>
+      <span>Spaxo spabad</span>
+      <span>Pizzaovner</span>
+      <span>Utedusjer</span>
+      <span>Vannkjemi</span>
+      <span>Kjekt å vite</span>
+      <span>Om oss</span>
+      <span class="sale">Lagertømming</span>
+    </nav>
+  </header>
+
+  <img class="hero" src="hero.jpg" alt="">
+</body>
+</html>
