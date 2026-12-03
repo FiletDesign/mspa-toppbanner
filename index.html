@@ -148,33 +148,6 @@
       background: #f4f1ef;
     }
 
-    .rail {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      height: 4px;
-    }
-
-    .rail::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 16px;
-      background: linear-gradient(90deg, #eaff3a, #2ef6e0, #ffe14a, #ff4d1a);
-      transform-origin: center bottom;
-      pointer-events: none;
-      animation: flare 2.4s linear infinite;
-    }
-
-    .rail i { display: block; height: 4px; }
-    .rail i:nth-child(1) { background: var(--s0); }
-    .rail i:nth-child(2) { background: var(--s1); }
-    .rail i:nth-child(3) { background: var(--s2); }
-    .rail i:nth-child(4) { background: var(--s3); }
-
     .site-head {
       background: #fff;
       border-bottom: 1px solid #eceae8;
@@ -303,22 +276,14 @@
       100% { opacity: 0; transform: translateX(230%); }
     }
 
-    @keyframes flare {
-      0%, 70%, 100% { opacity: 0; transform: scaleY(0.4); }
-      78%, 91% { opacity: 1; transform: scaleY(1); }
-      84%, 97% { opacity: 0; transform: scaleY(0.4); }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .go { transition: none; }
       .banner:hover .go { transform: none; }
       .banner,
       .inner,
       .go,
-      .banner::before,
-      .rail::after { animation: none; }
-      .banner::before,
-      .rail::after { opacity: 0; }
+      .banner::before { animation: none; }
+      .banner::before { opacity: 0; }
     }
   </style>
 </head>
@@ -337,7 +302,6 @@
       </span>
       <span class="go">Forhåndsbestill</span>
     </span>
-    <span class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   </a>
 
   <header class="site-head">
