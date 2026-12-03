@@ -115,6 +115,12 @@
       line-height: 1.2;
     }
 
+    .sentence {
+      flex: 1 0 100%;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
     .facts {
       display: flex;
       flex-wrap: wrap;
@@ -230,6 +236,7 @@
         grid-template-areas:
           "mark go"
           "lead lead"
+          "sentence sentence"
           "facts facts";
         align-items: center;
         column-gap: 12px;
@@ -240,6 +247,7 @@
       .mark { grid-area: mark; justify-self: start; }
       .copy { display: contents; }
       .lead { grid-area: lead; font-size: 16px; }
+      .sentence { grid-area: sentence; font-size: 13px; }
       .facts { grid-area: facts; font-size: 13px; line-height: 1.35; }
       .go { grid-area: go; margin-left: 0; }
       .search, .kundesenter, .nav { display: none; }
@@ -293,10 +301,10 @@
       <span class="mark">Forhåndssalg</span>
       <span class="copy">
         <span class="lead">2026-modellen</span>
+        <span class="sentence">Forhåndsbestill ditt drømmebad i dag, velger du Klarna faktura, kan du betale først 30 dager etter at du mottar badet.</span>
         <span class="facts">
           <span>Forhåndsbestill nå</span>
           <span>Betal 0 kr, beløpet reserveres</span>
-          <span>Klarna faktura, 30 dager etter levering</span>
           <span>Fri frakt</span>
           <span>Levering februar–mars</span>
         </span>
