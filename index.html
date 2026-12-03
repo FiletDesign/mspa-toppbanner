@@ -51,13 +51,32 @@
     a { color: inherit; }
 
     .banner {
+      position: relative;
       display: block;
+      overflow: hidden;
       background: var(--navy);
       color: #fff;
       text-decoration: none;
+      animation: ground 2.4s linear infinite;
+    }
+
+    .banner::before {
+      content: "";
+      position: absolute;
+      top: -60%;
+      bottom: -60%;
+      left: -10%;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, #fff, transparent);
+      filter: blur(10px);
+      pointer-events: none;
+      z-index: 0;
+      animation: streak 2.4s linear infinite;
     }
 
     .inner {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       gap: 16px;
@@ -65,6 +84,7 @@
       margin: 0 auto;
       min-height: 48px;
       padding: 8px 0;
+      animation: ink 2.4s linear infinite;
     }
 
     .mark {
@@ -101,13 +121,12 @@
       align-items: baseline;
       font-size: 13px;
       line-height: 1.3;
-      color: rgba(255, 255, 255, 0.9);
     }
 
     .facts span:not(:last-child)::after {
       content: "·";
       margin: 0 8px;
-      color: rgba(255, 255, 255, 0.45);
+      opacity: 0.55;
     }
 
     .go {
@@ -120,7 +139,8 @@
       font-weight: 700;
       line-height: 1;
       border-radius: 999px;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease;
+      animation: pill 2.4s linear infinite;
     }
 
     .banner:hover .go {
@@ -129,9 +149,24 @@
     }
 
     .rail {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       height: 4px;
+    }
+
+    .rail::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 16px;
+      background: linear-gradient(90deg, #eaff3a, #2ef6e0, #ffe14a, #ff4d1a);
+      transform-origin: center bottom;
+      pointer-events: none;
+      animation: flare 2.4s linear infinite;
     }
 
     .rail i { display: block; height: 4px; }
@@ -238,9 +273,52 @@
       .head-row { min-height: 64px; }
     }
 
+    @keyframes ground {
+      0%, 70%, 100% { background-color: #192a3d; }
+      78% { background-color: #d6ff3a; }
+      84% { background-color: #192a3d; }
+      91% { background-color: #2ef6e0; }
+      97% { background-color: #192a3d; }
+    }
+
+    @keyframes ink {
+      0%, 70%, 100% { color: #fff; }
+      78% { color: #141a08; }
+      84% { color: #fff; }
+      91% { color: #04241e; }
+      97% { color: #fff; }
+    }
+
+    @keyframes pill {
+      0%, 70%, 100% { background-color: #fff; color: #141414; }
+      78%, 91% { background-color: #141a08; color: #fff; }
+      84%, 97% { background-color: #fff; color: #141414; }
+    }
+
+    @keyframes streak {
+      0%, 68% { opacity: 0; transform: translateX(-70%); }
+      78% { opacity: 0.95; transform: translateX(40%); }
+      84% { opacity: 0; transform: translateX(90%); }
+      91% { opacity: 1; transform: translateX(150%); }
+      100% { opacity: 0; transform: translateX(230%); }
+    }
+
+    @keyframes flare {
+      0%, 70%, 100% { opacity: 0; transform: scaleY(0.4); }
+      78%, 91% { opacity: 1; transform: scaleY(1); }
+      84%, 97% { opacity: 0; transform: scaleY(0.4); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .go { transition: none; }
       .banner:hover .go { transform: none; }
+      .banner,
+      .inner,
+      .go,
+      .banner::before,
+      .rail::after { animation: none; }
+      .banner::before,
+      .rail::after { opacity: 0; }
     }
   </style>
 </head>
