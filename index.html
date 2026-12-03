@@ -104,7 +104,7 @@
       display: flex;
       flex-wrap: nowrap;
       align-items: baseline;
-      gap: 0 14px;
+      gap: 0;
       min-width: 0;
       white-space: nowrap;
     }
@@ -115,6 +115,18 @@
       font-weight: 700;
       letter-spacing: -0.01em;
       line-height: 1.2;
+    }
+
+    .lead::after {
+      content: "·";
+      margin: 0 6px;
+      opacity: 0.55;
+      font-weight: 500;
+    }
+
+    .etter {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .facts {
@@ -237,7 +249,6 @@
     @media (max-width: 860px) {
       .inner {
         display: grid;
-        grid-template-columns: 1fr auto;
         grid-template-columns: auto 1fr;
         grid-template-areas: "go copy";
         align-items: center;
@@ -303,10 +314,10 @@
   <a class="banner" href="https://mspa.no/produkter/nyheter-mspa/">
     <span class="inner">
       <span class="copy">
-        <span class="lead">2026-modellen</span>
+        <span class="lead">2027-modellen</span>
         <span class="facts">
           <span>Betal 0 kr, beløpet reserveres</span>
-          <span>Klarna faktura, 30 dager etter</span>
+          <span>Klarna faktura, 30 dager <span class="etter">etter</span></span>
           <span class="stress">Begrenset antall</span>
           <span>Fri frakt</span>
           <span>Levering februar–mars</span>
