@@ -102,42 +102,47 @@
 
     .copy {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: baseline;
-      gap: 4px 14px;
+      gap: 0 14px;
       min-width: 0;
+      white-space: nowrap;
     }
 
     .lead {
-      font-size: 14px;
+      flex: none;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: -0.01em;
       line-height: 1.2;
     }
 
-    .sentence {
-      flex: 1 0 100%;
-      font-size: 13px;
-      line-height: 1.35;
-    }
-
     .facts {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: baseline;
-      font-size: 13px;
+      min-width: 0;
+      font-size: 12.5px;
       line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .stress {
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .facts span:not(:last-child)::after {
       content: "·";
-      margin: 0 8px;
+      margin: 0 6px;
       opacity: 0.55;
     }
 
     .go {
       flex: none;
-      margin-left: auto;
+      order: -1;
+      margin-left: 0;
       padding: 8px 14px 7px;
       background: #fff;
       color: var(--ink);
@@ -233,22 +238,21 @@
       .inner {
         display: grid;
         grid-template-columns: 1fr auto;
-        grid-template-areas:
-          "mark go"
-          "lead lead"
-          "sentence sentence"
-          "facts facts";
+        grid-template-columns: auto 1fr;
+        grid-template-areas: "go copy";
         align-items: center;
         column-gap: 12px;
-        row-gap: 6px;
-        padding: 12px 0 14px;
+        row-gap: 0;
+        padding: 10px 0;
       }
 
-      .mark { grid-area: mark; justify-self: start; }
-      .copy { display: contents; }
-      .lead { grid-area: lead; font-size: 16px; }
-      .sentence { grid-area: sentence; font-size: 13px; }
-      .facts { grid-area: facts; font-size: 13px; line-height: 1.35; }
+      .copy {
+        grid-area: copy;
+        flex-wrap: wrap;
+        white-space: normal;
+      }
+      .lead { font-size: 13px; }
+      .facts { flex-wrap: wrap; font-size: 12px; white-space: normal; }
       .go { grid-area: go; margin-left: 0; }
       .search, .kundesenter, .nav { display: none; }
       .head-row { min-height: 64px; }
@@ -298,13 +302,12 @@
 <body>
   <a class="banner" href="https://mspa.no/produkter/nyheter-mspa/">
     <span class="inner">
-      <span class="mark">Forhåndssalg</span>
       <span class="copy">
         <span class="lead">2026-modellen</span>
-        <span class="sentence">Forhåndsbestill ditt drømmebad i dag, velger du Klarna faktura, kan du betale først 30 dager etter at du mottar badet.</span>
         <span class="facts">
-          <span>Forhåndsbestill nå</span>
           <span>Betal 0 kr, beløpet reserveres</span>
+          <span>Klarna faktura, 30 dager etter</span>
+          <span class="stress">Begrenset antall</span>
           <span>Fri frakt</span>
           <span>Levering februar–mars</span>
         </span>
